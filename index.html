@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Login Page</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+</head>
+<body class="bg-white min-h-screen flex items-center justify-center">
+
+  <div class="flex w-full max-w-6xl h-screen">
+    <div class="hidden md:flex flex-1 items-center justify-center bg-white">
+      <img src="https://www.pngitem.com/pimgs/m/128-1280822_check-mark-box-clip-art-blue-admin-icon.png"
+           alt="Person with laptop" class="object-contain max-h-full" width="600" height="600"/>
+    </div>
+
+    <div class="flex flex-col flex-1 justify-center px-8 md:px-16 max-w-md mx-auto">
+      <img src="https://scontent.fpnh5-4.fna.fbcdn.net/v/t39.30808-1/527777615_790484916891456_8747431209045798858_n.jpg?stp=dst-jpg_s480x480_tt6&_nc_cat=101&ccb=1-7&_nc_sid=2d3e12&_nc_eui2=AeF2DIqbHcoxVdnOx-RkVn0J6GSgnm-gS2DoZKCeb6BLYPyxw-QLDzlRBlnDENlT3lC8_nUHU4eqabTQlOtPm9mO&_nc_ohc=6hoEjb3qYaYQ7kNvwELHaIb&_nc_oc=AdkO-gCflOjwJhE-8F1C-gqHqUceZRuoVFSLgw3FjlliR0fY2uJIGjBUB7dMKUGBo0Y&_nc_zt=24&_nc_ht=scontent.fpnh5-4.fna&_nc_gid=X_Qd6YvFrmROkW6Q2AlQLQ&oh=00_AfUEwJIJpc0zHq9O_9zXXAQXYPr_53XYvLWQn7wVFYtHNQ&oe=689B691D"
+           alt="Shop storefront" class="mx-auto mb-6" width="120" height="120"/>
+
+      <h1 class="text-3xl font-semibold text-gray-900 mb-2">Login</h1>
+      <p class="text-gray-600 mb-6">Welcome back! Please login to your account.</p>
+
+      <form id="loginForm" class="flex flex-col space-y-4" onsubmit="return handleLogin(event)">
+        <label class="text-sm text-gray-700" for="email">E-mail:</label>
+        <input id="email" type="email"
+               class="border border-gray-300 rounded px-3 py-2 text-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-600"
+               required/>
+
+        <label class="text-sm text-gray-700" for="password">Password:</label>
+        <input id="password" type="password"
+               class="border border-gray-300 rounded px-3 py-2 text-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-600"
+               required/>
+
+        <button type="submit"
+                class="bg-teal-700 hover:bg-teal-800 text-white rounded py-2 mt-2">
+          Sign in
+        </button>
+      </form>
+
+      <p id="errorMsg" class="text-red-500 mt-4 hidden">Invalid credentials. Try again.</p>
+
+
+    </div>
+  </div>
+
+  <script>
+    function handleLogin(event) {
+      event.preventDefault();  
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      
+      const adminEmail = "Vutheavirakbuth";
+      const adminPassword = "vvirakbuth08$";
+
+      if (email === adminEmail && password === adminPassword) {
+        alert("Login successful! Welcome, admin.");
+       
+        return true;
+      } else {
+        document.getElementById("errorMsg").classList.remove("hidden");
+        return false;
+      }
+    }
+  </script>
+
+</body>
+</html>
